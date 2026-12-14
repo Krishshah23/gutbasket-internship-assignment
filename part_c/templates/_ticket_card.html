@@ -1,0 +1,32 @@
+{# One open ticket: the customer's latest order and an editable suggested reply. Expects `card`. #}
+<div class="card">
+  <div>
+    <strong>{{ card.ticket.ticket_id }}</strong>
+    {% if card.ticket.source == "sample" %}<span class="badge tag">sample</span>{% endif %}
+    · {{ card.ticket.channel }} · {{ card.ticket.created_at | when }}
+    {% if card.open_tickets > 1 %}<span class="badge alert">{{ card.open_tickets }} open tickets</span>{% endif %}
+  </div>
+  <div>
+    {% if card.latest %}{{ card.latest.customer_name }} · {% endif %}
+    <a href="{{ url_for('search', q=card.ticket.customer_phone) }}">{{ card.ticket.customer_phone }}</a>
+  </div>
+  <p class="message">“{{ card.ticket.message }}”</p>
+  {% if card.latest %}
+    {% set order = card.latest %}
+    {# order["items"] with brackets: "items" is also a dict method name, so brackets always mean the column #}
+    <div class="muted">
+      Latest order: <strong>{{ order.order_id }}</strong>{% if order.source == "sample" %} <span class="badge tag">sample</span>{% endif %}
+      · {{ order.status }}
+      {% if order.delayed %}<span class="badge alert">delayed</span>{% endif %}
+      · {{ order["items"] }} · ₹{{ order.total }} · placed {{ order.created_at | when }}
+      {% if order.shipped_at %}
+        · shipped {{ order.shipped_at | when }}{% if order.source == "sample" %} (assumed){% endif %}
+        with {{ order.courier }}, AWB {{ order.awb }}
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="muted">No orders found for this phone number.</div>
+  {% endif %}
+  <label class="muted" for="reply-{{ card.ticket.ticket_id }}">Suggested reply (edit before sending):</label>
+  <textarea id="reply-{{ card.ticket.ticket_id }}" rows="4">{{ card.reply }}</textarea>
+</div>

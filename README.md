@@ -3,20 +3,22 @@
 Take-home assignment for a made-up D2C coffee brand, "Daily Brew".
 
 - **Part B, Brew Buddy:** make the support bot cheaper without making answers worse, and prove it with numbers. *(done, quality grading in progress)*
-- **Part C, "Where is my order?" tool:** *(not built yet)*
+- **Part C, "Where is my order?" tool:** an internal Flask + SQLite page for the support team: search orders, suggested replies, flags. *(done)*
 
 ## Run it in under 5 minutes
 
-Needs Python 3.11+ and a free Groq API key from https://console.groq.com/keys.
+Needs Python 3.11+. Part B also needs a free Groq API key from https://console.groq.com/keys; Part C needs no key.
 
 ```powershell
 py -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 copy .env.example .env                              # then put your key in .env
-.venv\Scripts\python -m pytest                      # 76 tests, no API calls
+.venv\Scripts\python -m pytest                      # 169 tests (76 Part B, 93 Part C), no API calls
 .venv\Scripts\python evaluate.py report             # rebuilds results_summary.md from results_*.json, no API calls
 .venv\Scripts\python brewbuddy.py "cold brew kitne din chalega?"   # ask one question (1 API call)
 .venv\Scripts\python evaluate.py run optimized      # all 15 eval questions (14 API calls, about 1 minute)
+.venv\Scripts\python -m part_c.build_db             # Part C: build part_c/orders.db from the CSVs
+.venv\Scripts\python -m part_c.app                  # Part C: then open http://127.0.0.1:5000
 ```
 
 On macOS/Linux use `python3 -m venv .venv` and `.venv/bin/python`.
@@ -106,7 +108,125 @@ Good-answer scores are filled in only once both versions are hand-graded (`eval/
 ---
 
 ## Part C: "Where is my order?" tool
-Not built yet.
+
+An internal web page for the support team: Flask and SQLite, everything else from Python's standard library. **All the data is made up** (see [The data](#the-data-all-made-up)).
+
+- **Search** (`/`): type a phone number, an order ID (`DB10231`) or an AWB (`DL883201`). You get all of that customer's orders, newest first, with the order you searched for highlighted, and their open tickets.
+- **Open tickets** (`/tickets`): every open ticket, longest-waiting first. Each one shows the customer's latest order and a suggested reply in a text box the agent can edit. The tool sends nothing: the agent copies the reply into their usual channel.
+- **Flags** (`/flags`): orders shipped more than 7 days ago that are still in transit, and customers with more than 1 open ticket.
+
+"Now" is fixed at **27 Nov 2026, 00:00** (`AS_OF_DATE` in `part_c/config.py`), the morning after the newest record in the brief's data, so the flags come out the same on every run. Every page shows it.
+
+### Run it
+
+After the setup at the top (venv and `pip install`):
+
+```powershell
+.venv\Scripts\python -m part_c.build_db     # builds part_c/orders.db from the committed CSVs
+.venv\Scripts\python -m part_c.app          # then open http://127.0.0.1:5000
+```
+
+Optional:
+
+```powershell
+.venv\Scripts\python -m part_c.generate_data   # rewrites the generated CSVs: same seed, identical files
+.venv\Scripts\python -m part_c.benchmark --machine "CPU, RAM, plugged in or on battery"   # a minute or two; rewrites part_c/benchmark_results.md
+```
+
+The benchmark's numbers in this README are copied from `part_c/benchmark_results.md`, and two tests check that they match. A new run rewrites that file, so those tests fail until the README is updated or `git checkout part_c/benchmark_results.md` brings back the committed run.
+
+### The data (all made up)
+
+| Rows | Where | Tagged |
+|---|---|---|
+| 4 orders and 2 tickets copied from the brief, unchanged | `part_c/data/sample/` | `sample` |
+| 996 more orders and 145 more tickets, invented by `generate_data.py` (seed 42) | `part_c/data/generated/` (together with the sample rows) | `generated` |
+
+- Every row has a `source` column, the pages tag the brief's rows **sample**, and a banner on every page says the data is made up.
+- The brief has no ship date, so I added a `shipped_at` column. For the brief's three orders that have shipped (DB10231, DB10232, DB10234) it is **assumed**: the order time plus 1 day (the knowledge base says orders ship in 1–2 business days). The pages show it as "(assumed)".
+- The generated orders follow simple rules: products, prices and the ₹49 delivery fee from the Part B knowledge base; shipping 1–2 days after the order; 3–7 days in transit, but 1 parcel in 10 takes 8–25 days; 1 finished parcel in 25 comes back. Customers whose parcel hasn't reached them are the most likely to open a ticket, and some write 2 or 3 times. Rules and counts: [`part_c/data/README.md`](part_c/data/README.md).
+
+### How it works
+
+```
+data/generated/*.csv --build_db.py--> orders.db (tables and indexes from schema.sql) --queries.py--> app.py --> templates/
+```
+
+| File in `part_c/` | What it does |
+|---|---|
+| `config.py` | `AS_OF_DATE`, the 7-day rule, file paths |
+| `generate_data.py` | makes the CSVs from the brief's sample, with a fixed seed |
+| `schema.sql`, `build_db.py` | the two tables (`orders`, `tickets`) and their indexes; loads the CSVs |
+| `queries.py` | all the SQL, and reading what was typed into the search box |
+| `replies.py` | the suggested-reply templates |
+| `app.py`, `templates/` | the three pages |
+| `benchmark.py` | the 100,000-order benchmark below |
+
+Decisions:
+- **No customers table.** As in the brief's data, the phone number identifies the customer. A search by order ID or AWB first finds that order's phone number, then shows every order with it.
+- **"Delayed" is one SQL condition** in `queries.py`: status `shipped` and `shipped_at` more than 7 days before "now". The flag, the "delayed" badges and the apologetic reply all use it, so they can't disagree.
+- **Returned orders are never flagged as delayed.** The brief's rule is "shipped more than 7 days ago and still not delivered". I read "still not delivered" as "still on its way". A returned parcel isn't: I take "returned" to mean the courier has brought it back (the brief doesn't define it), so there is nothing to chase, and what the customer needs is a refund (the reply for a returned order says the refund is being checked). Example: the brief's DB10234 was returned. Its assumed ship date, 19 Nov, is more than 7 days before "now", and it is not on the delayed list. The cost of this choice: a returned order appears on no list, so nobody follows up its refund unless the customer writes in. To count returned orders, change `DELAYED` in `queries.py` (one line), then the note on `/flags` and the tests that pin the rule.
+- **Suggested replies are fixed templates, not an LLM:** one per status of the customer's latest order (shipped has two, on time and delayed), plus one that asks for the order number when the phone number has no orders. The facts come from the Part B knowledge base: kb-004 (ships in 1–2 business days, delivery in 3–7), kb-017 (address changes and cancelling only before it ships) and kb-018 (damaged, leaking or wrong items reported within 48 hours: replacement or refund). No API calls, and the same order always gives the same text.
+- **The app can't change any data:** it opens the database read-only and only answers GET requests. Text from customers is HTML-escaped.
+
+### Indexes
+
+| Index | Query it serves |
+|---|---|
+| `orders(order_id)`, automatic from PRIMARY KEY | search by order ID |
+| `orders(awb)`, automatic from UNIQUE | search by AWB |
+| `orders(customer_phone, created_at)` | a customer's orders, newest first. The index is already sorted by date within each phone number, so SQLite reads it backwards instead of sorting. |
+| `orders(status, shipped_at)` | the delayed flag: all the matching orders sit in one stretch of the index (`status = 'shipped'`, `shipped_at` before the cutoff) |
+| `tickets(status, customer_phone)` | a customer's open tickets, and counting open tickets per customer without reading the table at all (a covering index) |
+
+Tickets also get an automatic index on `ticket_id`, from its PRIMARY KEY; nothing searches by it. Tests check with `EXPLAIN QUERY PLAN` that each query uses its index.
+
+### Scaling to 1 lakh (100,000) orders
+
+`part_c/benchmark.py` makes 100,000 orders with the same generator: 100 times the demo data's settings, so 35,003 phone numbers and 13,256 tickets (4,567 open). It loads them into two databases, one with the indexes above and one with no index at all, and times the app's own query functions on both. To keep the comparison fair:
+- **Same data.** Both databases are built by `build_db.create_db`, like the app's. In the second one, each table is then copied with `CREATE TABLE … AS SELECT`, which keeps the rows but none of the indexes, not even the automatic ones. Both files are then compacted with `VACUUM`. The script checks that both hold identical rows.
+- **Same queries, same inputs.** 100 orders picked at random (seed 42) from those that have an AWB are looked up by order ID, AWB and phone number. For each query, each database runs all 100 in one block, and the two take turns going first: 4 rounds, so 400 timings per query and database. Before timing, every query runs once per picked order on both databases as a warm-up, and both must return the same rows.
+
+Results, copied from [`part_c/benchmark_results.md`](part_c/benchmark_results.md) (the whole run took 0.9 minutes). Milliseconds per query: the median of 400 timings, with the middle 50% in brackets. "Rows returned" is the median over the picked orders.
+
+| Query | Rows returned | With indexes (ms) | Without indexes (ms) | Without ÷ with |
+|---|---|---|---|---|
+| Smallest read (for comparison, not an app query) | 1 | 0.020 (0.020-0.021) | 0.021 (0.021-0.021) | 1.0× |
+| Search: order ID -> phone | 1 | 0.035 (0.033-0.039) | 14.447 (14.223-14.754) | 415.1× |
+| Search: AWB -> phone | 1 | 0.032 (0.030-0.044) | 15.711 (15.401-16.686) | 496.4× |
+| Search: customer's orders, newest first | 3 | 0.070 (0.056-0.086) | 14.869 (14.600-15.272) | 213.5× |
+| Search: customer's open tickets | 0 | 0.025 (0.024-0.029) | 0.745 (0.727-0.792) | 29.7× |
+| Tickets page: all open tickets | 4,567 | 7.778 (7.456-8.678) | 6.957 (6.726-7.374) | 0.9× |
+| Flag: delayed orders | 1,065 | 4.019 (3.718-5.645) | 18.212 (17.956-18.609) | 4.5× |
+| Flag: customers with more than 1 open ticket | 725 | 1.132 (1.020-1.759) | 2.418 (2.378-2.519) | 2.1× |
+
+Machine: AMD Ryzen 7 5800HS (8 cores, 16 threads), 15.4 GB RAM as Windows reports it, NVMe SSD; Windows 11 laptop plugged in and charging (battery at 11% at the start), Balanced power plan; Python 3.14.6, SQLite 3.50.4. The results file also has the query plan of every query, with and without indexes.
+
+What this shows:
+- **Searches stay fast with indexes.** A search by order ID runs three of the "Search" queries: order ID -> phone (0.035 ms with indexes), the customer's orders (0.070 ms) and their open tickets (0.025 ms), plus the customer's orders once more for each open ticket it shows. Without indexes, the first two have to scan the orders table (`SCAN orders` in the plan): 14.447 and 14.869 ms. An index is a sorted tree, so finding one order takes a few steps down the tree, and more orders make it only slightly deeper. A scan reads every row, so it gets slower in step with the number of orders.
+- **The biggest ratios are rough.** An indexed search on the orders table costs little more than the smallest possible read, 0.020 ms, which every query pays because it starts its own read of the database file. So small changes in that fixed cost move those ratios (213.5× to 496.4×) a lot: read them as "hundreds of times faster". On this laptop the fixed cost depended on the folder (it was higher in the Windows temp folder in a quick check), so the benchmark keeps its database files next to the app's.
+- **Indexes don't help a query that returns a big part of the table.** "All open tickets" returns 4,567 of the 13,256 tickets and was a little slower with the index (7.778 vs 6.957 ms): SQLite looks up each matching row through the index instead of reading the table in order, and either way it has to sort them and build 4,567 rows in Python.
+- **The flags gain less (4.5× and 2.1×).** The delayed-orders index jumps straight to the 1,065 delayed orders, but fetching those rows takes time either way. The busy-customers flag's index narrows only by status, so it still counts all 4,567 open tickets: it reads 4,567 index entries instead of 13,256 rows and needs no sort for the grouping.
+- **The "Tickets page" row is only that page's first query.** `/tickets` then runs "customer's orders" once for each of its 4,567 cards: 0.070 ms each with indexes, 14.869 ms each without. Whole pages weren't timed.
+- **Indexes cost space, and time on every write.** The database file is 28.0 MB with the indexes and 16.6 MB without (both compacted with `VACUUM`). Every new order would also have to update every index on the orders table; insert speed isn't measured here, because the tool never writes.
+
+**⚠️ The first run was replaced.** It is kept unchanged as [`part_c/benchmark_results_first_run.md`](part_c/benchmark_results_first_run.md). That run switched database on every call. A review of the benchmark code found that a full scan on the database without indexes slowed down the next call on the indexed one, so the first run's times with indexes were too high: the error made indexes look worse, not better. A check on a smaller copy of the data confirmed it. The run above times each database in its own block instead. The first run was also on battery power, and every timing in it is higher, with or without indexes, so comparing the two files doesn't show the effect of the loop alone.
+
+What I'd change at this size (not built):
+- **Show `/tickets` and `/flags` a page at a time.** With this data, `/tickets` would show 4,567 cards and run a "customer's orders" query for each one, and `/flags` would list 1,065 delayed orders. Adding `LIMIT` and a "next page" link would fix both. The "open tickets" badges would then need their counts from the database (`customers_with_multiple_open_tickets`), because one page would no longer hold every open ticket.
+- **Keep SQLite while the tool only reads.** If agents start updating tickets from it, SQLite allows one writer at a time; with many agents writing, I'd move to PostgreSQL, where the same indexes apply.
+- **Use the real time** instead of `AS_OF_DATE`: read the clock on every request rather than once at start-up (a few lines in `app.py`), and drop "(fixed AS_OF_DATE)" from the page header.
+
+### Limitations
+- **All data is made up,** and so are the rules that generate it (delivery times, how often customers write). Real data could look different, for example a customer with hundreds of orders.
+- **`shipped_at` is assumed** for the brief's three orders that have shipped, and "now" is fixed.
+- **The suggested reply is about the customer's latest order.** If they're asking about an older one, the agent has to notice (the tickets page reminds them) and edit the reply.
+- **Search needs a full phone number, order ID or AWB.** There's no search by name or by part of a number.
+- **No login, no sending, no closing tickets.** It's a read-only demo on Flask's development server.
+- **No paging** on `/tickets` and `/flags` (see above).
+- **The benchmark is one run on one laptop, plugged in.** Absolute times depend on the machine, its load and power state, and even the folder the files are in, so compare the two columns rather than the absolute numbers.
+- **The benchmark's 100,000 orders all fall in the same 90 days as the demo data,** so it is 100 times the daily volume, not a longer history. Far more tickets are open and orders in transit at once than real 1 lakh orders built up over months would have, which makes the tickets page and the flags slower than they would be. Searches by order ID and AWB don't depend on it.
+- **The benchmark times queries only,** with both database files in the operating system's cache after the warm-up. It leaves out reading from the disk, opening the database (the app opens it once per request), building the pages, several users at once, and writes.
 
 ## How AI was used
 `CLAUDE.md` holds the instructions given to the AI coding tool. Session logs go in `ai-logs/`, and `AI_NOTES.md` (AI mistakes caught, and a decision against the AI's suggestion) is written by the author.

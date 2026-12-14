@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Flags{% endblock %}
+{% block content %}
+<h2>Delayed orders ({{ delayed | length }})</h2>
+<p class="muted">
+  Shipped more than {{ delay_days }} days before {{ as_of.isoformat() | when }} and still in transit.
+  Returned orders are not counted: their delivery is no longer pending (they need a refund, not a courier chase).
+</p>
+{% if delayed %}
+  <table>
+    <tr><th>Order</th><th>Customer</th><th>Shipped</th><th>Courier / AWB</th><th>Items</th></tr>
+    {% for order in delayed %}
+      <tr>
+        <td>
+          <a href="{{ url_for('search', q=order.order_id) }}">{{ order.order_id }}</a>
+          {% if order.source == "sample" %}<span class="badge tag">sample</span>{% endif %}
+        </td>
+        <td>{{ order.customer_name }} · <a href="{{ url_for('search', q=order.customer_phone) }}">{{ order.customer_phone }}</a></td>
+        <td>{{ order.shipped_at | when }}{% if order.source == "sample" %} (assumed){% endif %}</td>
+        <td>{{ order.courier }} {{ order.awb }}</td>
+        <td>{{ order["items"] }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% else %}
+  <p>None.</p>
+{% endif %}
+
+<h2>Customers with more than 1 open ticket ({{ busy_customers | length }})</h2>
+{% if busy_customers %}
+  <table>
+    <tr><th>Phone</th><th>Open tickets</th></tr>
+    {% for customer in busy_customers %}
+      <tr>
+        <td><a href="{{ url_for('search', q=customer.customer_phone) }}">{{ customer.customer_phone }}</a></td>
+        <td>{{ customer.open_tickets }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% else %}
+  <p>None.</p>
+{% endif %}
+{% endblock %}

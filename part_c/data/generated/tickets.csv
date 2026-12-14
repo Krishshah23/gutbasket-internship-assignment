@@ -1,0 +1,148 @@
+ticket_id,customer_phone,created_at,channel,message,status,source
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open,sample
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open,sample
+T503,9876524592,2026-09-01T14:35:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T504,9876510074,2026-09-02T22:32:00,whatsapp,"I never received my order, please refund",closed,generated
+T505,9876576237,2026-09-03T10:02:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T506,9876540021,2026-09-05T07:35:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T507,9876544179,2026-09-05T20:05:00,whatsapp,Got the wrong item in my box,closed,generated
+T508,9876549117,2026-09-06T12:10:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T509,9876595649,2026-09-06T21:14:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T510,9876576784,2026-09-07T05:29:00,email,It says delivered but I didn't get anything,closed,generated
+T511,9876596673,2026-09-07T17:21:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T512,9876587236,2026-09-08T14:35:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T513,9876562565,2026-09-10T02:04:00,email,It says delivered but I didn't get anything,closed,generated
+T514,9876517685,2026-09-11T06:49:00,whatsapp,Got the wrong item in my box,closed,generated
+T515,9876584847,2026-09-13T14:09:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T516,9876565296,2026-09-14T07:37:00,whatsapp,refund kab milega?,closed,generated
+T517,9876521395,2026-09-18T04:59:00,email,Got the wrong item in my box,closed,generated
+T518,9876588907,2026-09-18T05:42:00,email,Got the wrong item in my box,closed,generated
+T519,9876572493,2026-09-18T14:12:00,whatsapp,Got the wrong item in my box,closed,generated
+T520,9876540828,2026-09-18T14:43:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T521,9876523434,2026-09-19T09:10:00,email,It says delivered but I didn't get anything,closed,generated
+T522,9876598696,2026-09-20T01:15:00,whatsapp,Got the wrong item in my box,closed,generated
+T523,9876523947,2026-09-20T10:12:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T524,9876544438,2026-09-21T00:05:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T525,9876582063,2026-09-21T20:30:00,email,It says delivered but I didn't get anything,closed,generated
+T526,9876558520,2026-09-21T21:02:00,email,It says delivered but I didn't get anything,closed,generated
+T527,9876573092,2026-09-23T07:11:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T528,9876583563,2026-09-24T09:43:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T529,9876571213,2026-09-26T06:45:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T530,9876546463,2026-09-27T12:55:00,whatsapp,Got the wrong item in my box,closed,generated
+T531,9876562581,2026-09-28T08:30:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T532,9876589131,2026-09-28T10:12:00,email,"One bottle was leaking, please replace it",closed,generated
+T533,9876557052,2026-09-30T10:26:00,email,"One bottle was leaking, please replace it",closed,generated
+T534,9876541850,2026-09-30T19:04:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T535,9876519071,2026-10-02T03:07:00,email,"One bottle was leaking, please replace it",closed,generated
+T536,9876520745,2026-10-02T05:40:00,email,It says delivered but I didn't get anything,closed,generated
+T537,9876531174,2026-10-03T15:48:00,whatsapp,Got the wrong item in my box,closed,generated
+T538,9876591070,2026-10-04T07:46:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T539,9876575435,2026-10-05T09:17:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T540,9876554118,2026-10-06T03:15:00,whatsapp,Got the wrong item in my box,closed,generated
+T541,9876538746,2026-10-08T20:28:00,email,Got the wrong item in my box,closed,generated
+T542,9876596163,2026-10-09T16:01:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T543,9876592719,2026-10-09T18:39:00,email,Got the wrong item in my box,closed,generated
+T544,9876516175,2026-10-12T19:34:00,email,Got the wrong item in my box,closed,generated
+T545,9876544741,2026-10-14T08:39:00,whatsapp,Got the wrong item in my box,closed,generated
+T546,9876595477,2026-10-15T15:37:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T547,9876579163,2026-10-15T20:48:00,email,It says delivered but I didn't get anything,closed,generated
+T548,9876570637,2026-10-17T13:54:00,email,It says delivered but I didn't get anything,closed,generated
+T549,9876591183,2026-10-17T18:39:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T550,9876531417,2026-10-19T16:14:00,whatsapp,Got the wrong item in my box,closed,generated
+T551,9876548427,2026-10-21T01:09:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T552,9876531798,2026-10-21T19:43:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T553,9876554597,2026-10-22T02:38:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T554,9876545382,2026-10-22T02:59:00,whatsapp,Got the wrong item in my box,closed,generated
+T555,9876519305,2026-10-22T03:20:00,whatsapp,Got the wrong item in my box,closed,generated
+T556,9876599593,2026-10-23T07:14:00,email,It says delivered but I didn't get anything,closed,generated
+T557,9876540982,2026-10-24T08:01:00,email,"One bottle was leaking, please replace it",closed,generated
+T558,9876515209,2026-10-26T21:40:00,whatsapp,Got the wrong item in my box,closed,generated
+T559,9876530379,2026-10-28T09:17:00,whatsapp,Got the wrong item in my box,closed,generated
+T560,9876567422,2026-10-28T21:32:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T561,9876594696,2026-11-02T05:55:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T562,9876510942,2026-11-02T15:23:00,email,"One bottle was leaking, please replace it",closed,generated
+T563,9876525713,2026-11-03T10:57:00,whatsapp,Got the wrong item in my box,closed,generated
+T564,9876565461,2026-11-03T18:59:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T565,9876573624,2026-11-05T13:21:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T566,9876551467,2026-11-05T17:46:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T567,9876535112,2026-11-05T23:57:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T568,9876597782,2026-11-06T02:21:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T569,9876544973,2026-11-06T11:33:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T570,9876542325,2026-11-07T22:05:00,email,"One bottle was leaking, please replace it",closed,generated
+T571,9876566155,2026-11-10T15:11:00,whatsapp,Got the wrong item in my box,closed,generated
+T572,9876563354,2026-11-12T00:12:00,whatsapp,Got the wrong item in my box,closed,generated
+T573,9876524662,2026-11-12T20:15:00,email,It says delivered but I didn't get anything,closed,generated
+T574,9876552504,2026-11-13T21:01:00,email,Got the wrong item in my box,closed,generated
+T575,9876599353,2026-11-15T11:03:00,email,"I never received my order, please refund",closed,generated
+T576,9876585674,2026-11-15T12:24:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T577,9876598501,2026-11-17T07:24:00,email,It says delivered but I didn't get anything,closed,generated
+T578,9876546421,2026-11-18T13:46:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T579,9876584341,2026-11-19T00:59:00,whatsapp,"One bottle was leaking, please replace it",closed,generated
+T580,9876540512,2026-11-20T00:39:00,whatsapp,Got the wrong item in my box,closed,generated
+T581,9876593227,2026-11-20T08:57:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T582,9876565392,2026-11-20T17:05:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T583,9876536062,2026-11-20T18:16:00,whatsapp,mera order kab aayega?,closed,generated
+T584,9876517716,2026-11-20T21:03:00,email,Got the wrong item in my box,closed,generated
+T585,9876548890,2026-11-21T02:43:00,email,It says delivered but I didn't get anything,closed,generated
+T586,9876546048,2026-11-22T03:29:00,email,Got the wrong item in my box,closed,generated
+T587,9876572296,2026-11-22T17:23:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T588,9876535112,2026-11-24T01:59:00,whatsapp,refund kab milega?,open,generated
+T589,9876583579,2026-11-24T04:01:00,whatsapp,It says delivered but I didn't get anything,closed,generated
+T590,9876597684,2026-11-24T04:11:00,whatsapp,Got the wrong item in my box,open,generated
+T591,9876544522,2026-11-24T04:32:00,whatsapp,Tracking has not updated for 3 days,open,generated
+T592,9876544760,2026-11-24T10:07:00,whatsapp,"I never received my order, please refund",open,generated
+T593,9876567422,2026-11-24T10:38:00,whatsapp,Why was my order sent back?,open,generated
+T594,9876589131,2026-11-24T11:23:00,whatsapp,mera order kab aayega?,open,generated
+T595,9876522833,2026-11-24T14:46:00,email,Where is my order?,open,generated
+T596,9876542742,2026-11-24T15:20:00,whatsapp,It says delivered but I didn't get anything,open,generated
+T597,9876562923,2026-11-24T16:44:00,whatsapp,Where is my order?,closed,generated
+T598,9876577391,2026-11-24T17:07:00,whatsapp,Tracking has not updated for 3 days,open,generated
+T599,9876510942,2026-11-25T01:53:00,email,mera order kab aayega?,open,generated
+T600,9876595180,2026-11-25T02:45:00,whatsapp,The AWB number shows nothing on the courier website,open,generated
+T601,9876527154,2026-11-25T02:53:00,whatsapp,"I ordered from my other number, where is my order?",open,generated
+T602,9876582063,2026-11-25T03:30:00,whatsapp,Got the wrong item in my box,open,generated
+T603,9876594607,2026-11-25T03:50:00,email,"Placed an order last week, still no update",open,generated
+T604,9876510851,2026-11-25T05:02:00,email,refund kab milega?,open,generated
+T605,9876521915,2026-11-25T08:03:00,email,It says delivered but I didn't get anything,open,generated
+T606,9876565519,2026-11-25T10:36:00,whatsapp,mera order kab aayega?,open,generated
+T607,9876594259,2026-11-25T11:01:00,whatsapp,mera order kab aayega?,open,generated
+T608,9876576237,2026-11-25T11:44:00,whatsapp,mera order kab aayega?,open,generated
+T609,9876542953,2026-11-25T16:30:00,email,mera order kab aayega?,open,generated
+T610,9876551180,2026-11-25T16:45:00,whatsapp,Where is my order?,open,generated
+T611,9876582845,2026-11-25T16:47:00,email,refund kab milega?,open,generated
+T612,9876537653,2026-11-25T19:09:00,whatsapp,mera order kab aayega?,open,generated
+T613,9876576784,2026-11-25T20:14:00,whatsapp,The AWB number shows nothing on the courier website,open,generated
+T614,9876537760,2026-11-25T20:23:00,whatsapp,Tracking has not updated for 3 days,open,generated
+T615,9876573699,2026-11-25T22:16:00,whatsapp,mera order kab aayega?,open,generated
+T616,9876538080,2026-11-25T23:10:00,email,mera order kab aayega?,open,generated
+T617,9876519071,2026-11-26T00:22:00,email,When will my order ship?,open,generated
+T618,9876524592,2026-11-26T00:50:00,whatsapp,Tracking has not updated for 3 days,open,generated
+T619,9876537760,2026-11-26T00:52:00,whatsapp,any update??,open,generated
+T620,9876542325,2026-11-26T01:33:00,whatsapp,Tracking has not updated for 3 days,open,generated
+T621,9876598696,2026-11-26T01:59:00,email,mera order kab aayega?,open,generated
+T622,9876548427,2026-11-26T02:53:00,email,The AWB number shows nothing on the courier website,open,generated
+T623,9876519071,2026-11-26T03:38:00,email,any update??,open,generated
+T624,9876521915,2026-11-26T04:08:00,email,any update??,open,generated
+T625,9876534957,2026-11-26T06:35:00,whatsapp,The AWB number shows nothing on the courier website,open,generated
+T626,9876548427,2026-11-26T07:40:00,email,any update??,open,generated
+T627,9876542742,2026-11-26T08:16:00,whatsapp,any update??,open,generated
+T628,9876568800,2026-11-26T11:00:00,whatsapp,Tracking has not updated for 3 days,open,generated
+T629,9876559615,2026-11-26T11:27:00,whatsapp,The AWB number shows nothing on the courier website,open,generated
+T630,9876519071,2026-11-26T12:29:00,email,This is my third message. Where is my order?,open,generated
+T631,9876569470,2026-11-26T12:49:00,email,mera order kab aayega?,open,generated
+T632,9876566155,2026-11-26T13:11:00,whatsapp,mera order kab aayega?,open,generated
+T633,9876538080,2026-11-26T14:01:00,email,any update??,open,generated
+T634,9876594939,2026-11-26T14:34:00,whatsapp,Tracking has not updated for 3 days,open,generated
+T635,9876595477,2026-11-26T16:22:00,whatsapp,mera order kab aayega?,open,generated
+T636,9876537760,2026-11-26T17:18:00,whatsapp,This is my third message. Where is my order?,open,generated
+T637,9876598259,2026-11-26T18:11:00,whatsapp,order kab ship hoga?,open,generated
+T638,9876530032,2026-11-26T19:38:00,email,The AWB number shows nothing on the courier website,open,generated
+T639,9876586622,2026-11-26T19:42:00,email,The AWB number shows nothing on the courier website,open,generated
+T640,9876565333,2026-11-26T20:15:00,whatsapp,mera order kab aayega?,open,generated
+T641,9876510942,2026-11-26T20:51:00,email,any update??,open,generated
+T642,9876598259,2026-11-26T20:54:00,whatsapp,any update??,open,generated
+T643,9876536071,2026-11-26T21:05:00,whatsapp,order kab ship hoga?,open,generated
+T644,9876530032,2026-11-26T22:32:00,email,any update??,open,generated
+T645,9876556566,2026-11-26T22:58:00,whatsapp,refund kab milega?,open,generated
+T646,9876510942,2026-11-26T23:28:00,email,This is my third message. Where is my order?,open,generated
+T647,9876565333,2026-11-26T23:31:00,whatsapp,any update??,open,generated

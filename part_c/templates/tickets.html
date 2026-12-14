@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Open tickets{% endblock %}
+{% block content %}
+<h2>Open tickets ({{ cards | length }}), longest-waiting first</h2>
+<p class="muted">
+  Each suggested reply is based on the customer's latest order. Check their other orders
+  (click the phone number) before sending: the customer may be asking about an older one.
+</p>
+{% for card in cards %}{% include "_ticket_card.html" %}{% endfor %}
+{% endblock %}

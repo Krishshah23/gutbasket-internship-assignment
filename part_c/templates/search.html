@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<form method="get" action="{{ url_for('search') }}">
+  <p>
+    <input name="q" value="{{ text }}" placeholder="Phone number, order ID (DB…) or AWB" size="40" autofocus>
+    <button type="submit">Search</button>
+  </p>
+</form>
+<p class="muted">
+  Try <a href="{{ url_for('search', q='9876500011') }}">9876500011</a> ·
+  <a href="{{ url_for('search', q='DB10231') }}">DB10231</a> ·
+  <a href="{{ url_for('search', q='DL883355') }}">DL883355</a>
+</p>
+
+{% if problem %}
+  <p class="problem">{{ problem }}</p>
+{% elif phone %}
+  <h2>{{ orders[0].customer_name if orders else "Unknown customer" }} · {{ phone }}</h2>
+  <p class="muted">
+    Matched {{ matched }} · {{ orders | length }} order(s) · {{ cards | length }} open ticket(s)
+    {% if cards | length > 1 %}<span class="badge alert">more than 1 open ticket</span>{% endif %}
+  </p>
+
+  {% if cards %}
+    <h3>Open tickets</h3>
+    {% for card in cards %}{% include "_ticket_card.html" %}{% endfor %}
+  {% endif %}
+
+  <h3>Orders, newest first</h3>
+  {% if orders %}
+    <table>
+      <tr><th>Order</th><th>Placed</th><th>Status</th><th>Items</th><th>Total</th><th>Courier / AWB</th><th>Shipped</th></tr>
+      {% for order in orders %}
+        {% set matched_row = (kind == "order_id" and order.order_id == value) or (kind == "awb" and order.awb == value) %}
+        <tr{% if matched_row %} class="match"{% endif %}>
+          <td>{{ order.order_id }}{% if order.source == "sample" %} <span class="badge tag">sample</span>{% endif %}</td>
+          <td>{{ order.created_at | when }}</td>
+          <td>{{ order.status }}{% if order.delayed %} <span class="badge alert">delayed</span>{% endif %}</td>
+          <td>{{ order["items"] }}</td>
+          <td>₹{{ order.total }}</td>
+          <td>{% if order.awb %}{{ order.courier }} {{ order.awb }}{% else %}–{% endif %}</td>
+          <td>
+            {% if order.shipped_at %}{{ order.shipped_at | when }}{% if order.source == "sample" %} (assumed){% endif %}
+            {% else %}–{% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No orders for this phone number.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

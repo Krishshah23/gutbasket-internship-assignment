@@ -1,8 +1,24 @@
 .venv/
 __pycache__/
 *.pyc
-.env
 .pytest_cache/
+
+# Environment files hold the API key. Only the example is committed.
+.env
+.env.*
+!.env.example
+
+# SQLite databases and their temporary files (part_c/orders.db is built by build_db.py)
 *.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Scratch folders the benchmark creates (and deletes) inside part_c/
+part_c/tmp*/
+
 # The assignment PDFs are the company's material; don't republish them in a public repo.
 docs/*.pdf
+*.pdf

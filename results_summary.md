@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|---|
 | Baseline (first run) | 1,828.9 | 76.7 | 60.64 | 1.53 | 15/15 | 10 Good / 5 Partial / 0 Bad |
 | Baseline (paced re-run) | 1,914.3 | 75.3 | 63.14 | 0.78 | 15/15 | not graded (latency re-run) |
-| Optimized | 294.0 | 77.2 | 13.99 | 0.63 | 14/15 | not graded yet (0/15) |
+| Optimized | 294.0 | 77.2 | 13.99 | 0.63 | 14/15 | 12 Good / 3 Partial / 0 Bad |
 
 **Latency detail**
 

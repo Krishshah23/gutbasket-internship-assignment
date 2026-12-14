@@ -17,8 +17,16 @@ Graders care most about: honest, reproducible numbers; code the author can expla
 kb/                 YAML knowledge base, one file per topic (list of {id, topic, keywords, text})
 eval/questions.txt  15 test questions, one per line
 eval/expected.md    what a good answer to each question must contain
-llm.py              the one place that calls the LLM (Groq); returns (text, in_tokens, out_tokens)
+eval/scoring_sheet*.md   hand-graded answers (the author grades; never fill scores in)
+eval/run_logs/      console logs of API runs
+llm.py              the one place that calls the LLM (Groq); returns (text, in_tokens, out_tokens); paces to the TPM limit
 baseline.py         the given starter code — keep it as close to the original as possible
+retrieval.py        hand-written BM25 over KB text + keywords; kb-003 forced in for medical questions
+order_router.py     regex rules: clear order-status question with no escalation signs -> fixed reply, no LLM
+brewbuddy.py        optimized version: order_router -> retrieval -> same model as baseline
+evaluate.py         `run optimized|baseline` (API) and `report` (no API) -> results_summary.md
+results_*.json      raw results per run; results_baseline.json is the first run and must never be rewritten
+tests/              pytest, no API calls (the LLM is faked)
 part_c/             (Day 3) order tool
 ai-logs/            exported AI session transcripts
 ```
@@ -29,8 +37,12 @@ ai-logs/            exported AI session transcripts
 py -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 copy .env.example .env   # then add GROQ_API_KEY
-.venv\Scripts\python baseline.py
+.venv\Scripts\python -m pytest              # no API calls
+.venv\Scripts\python evaluate.py report     # no API calls
+.venv\Scripts\python evaluate.py run optimized   # API: 14 calls
 ```
+
+The free tier allows 100 requests/day for `gpt-oss-120b`; a full run uses 14–15. Don't re-run casually.
 
 On this machine `python` is not on PATH; use `py` or `.venv\Scripts\python`.
 
@@ -47,6 +59,7 @@ On this machine `python` is not on PATH; use `py` or `.venv\Scripts\python`.
 ## Do not
 
 - Do not rewrite `baseline.py`'s logic. Only `call_llm` is filled in (delegating to `llm.py`).
+- Do not run `baseline.py` directly: it overwrites `results_baseline.json` (the graded first run). Use `evaluate.py run baseline`, which writes `results_baseline_paced.json`.
 - Do not change KB content after the baseline is measured without re-running every version.
 - Do not invent or round numbers in the README. Every number must come from a results file in the repo.
 - Do not commit `.env`, API keys, or `docs/*.pdf`.

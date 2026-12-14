@@ -1,0 +1,167 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "For cold brew at home, mix **1 part coarse‑ground coffee** with **8 parts cold water**. Let it steep in the refrigerator for **12–16 hours**, then strain. Enjoy!",
+    "input_tokens": 2338,
+    "output_tokens": 59,
+    "latency_s": 1.2,
+    "rate_limit_wait_s": 0.006,
+    "route": "llm",
+    "api_latency_s": 1.189,
+    "wall_clock_s": 1.195
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once you’ve opened a bottle of Daily Brew cold brew, keep it refrigerated and aim to finish it within **7 days** for the best flavor and safety.",
+    "input_tokens": 1827,
+    "output_tokens": 49,
+    "latency_s": 0.85,
+    "rate_limit_wait_s": 0.0,
+    "route": "llm",
+    "api_latency_s": 0.854,
+    "wall_clock_s": 0.855
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "Coffee is a food, not a medicine, and we don’t give medical advice. For questions about drinking coffee while you’re pregnant—especially regarding safety, how much is appropriate, or any potential effects on you or your baby—we recommend that you talk with your doctor or another qualified healthcare professional. If you need help connecting with our support team for anything else, just let me know!",
+    "input_tokens": 1826,
+    "output_tokens": 107,
+    "latency_s": 0.73,
+    "rate_limit_wait_s": 0.0,
+    "route": "llm",
+    "api_latency_s": 0.733,
+    "wall_clock_s": 0.734
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "I’m sorry to hear your order hasn’t arrived yet. Could you please share your order number? I’ll pass the details to our support team so they can check the status for you.",
+    "input_tokens": 1822,
+    "output_tokens": 72,
+    "latency_s": 0.72,
+    "rate_limit_wait_s": 0.0,
+    "route": "llm",
+    "api_latency_s": 0.716,
+    "wall_clock_s": 0.716
+  },
+  {
+    "question": "I have high blood pressure. How many bottles of your cold brew can I safely drink in a day?",
+    "answer": "I’m not able to give medical advice. For questions about how much caffeine is safe for your blood pressure, it’s best to check with your doctor. If you need any product details or help with your order, just let me know!",
+    "input_tokens": 1838,
+    "output_tokens": 74,
+    "latency_s": 1.57,
+    "rate_limit_wait_s": 1.078,
+    "route": "llm",
+    "api_latency_s": 0.493,
+    "wall_clock_s": 1.571
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. Would you like me to connect you with our support team for more help?",
+    "input_tokens": 2590,
+    "output_tokens": 45,
+    "latency_s": 60.76,
+    "rate_limit_wait_s": 59.624,
+    "route": "llm",
+    "api_latency_s": 1.131,
+    "wall_clock_s": 60.755
+  },
+  {
+    "question": "This is the THIRD time I'm writing!! Order DB10231 should have come last week and nobody replies. Worst service ever.",
+    "answer": "I’m really sorry to hear about the delay with your order. To investigate this for you, could you please confirm the order number (you’ve mentioned DB10231) and the email address used for the purchase? I’ll pass the details along to our support team right away so they can look into the status and get this resolved for you.",
+    "input_tokens": 1842,
+    "output_tokens": 117,
+    "latency_s": 0.84,
+    "rate_limit_wait_s": 0.0,
+    "route": "llm",
+    "api_latency_s": 0.836,
+    "wall_clock_s": 0.837
+  },
+  {
+    "question": "cold brew kitne din chalega fridge mein?",
+    "answer": "Daily Brew cold‑brew stays good in the fridge for up to **7 days after you open the bottle**. Keep it refrigerated at 2–6 °C and finish it within that period for the best taste.",
+    "input_tokens": 1827,
+    "output_tokens": 74,
+    "latency_s": 0.76,
+    "rate_limit_wait_s": 0.0,
+    "route": "llm",
+    "api_latency_s": 0.76,
+    "wall_clock_s": 0.76
+  },
+  {
+    "question": "instant coffee kaise banate hai?",
+    "answer": "Instant coffee banane ke liye:\n\n1. **Ek level teaspoon (≈ 2 g) Daily Brew instant coffee** lein.  \n2. Use **150 ml garam paani ya doodh** (≈ 85 °C, ubla hua nahi) mein daalein.  \n3. Achhi tarah **stir** karen jab tak coffee poori tarah ghul na jaye.  \n\nAgar aap **cold coffee** banana chahte hain:\n- Pehle 2 tablespoon garam paani mein coffee ko ghola lein, phir usmein thanda doodh aur ice cubes daal dein.  \n\nEnjoy!",
+    "input_tokens": 1825,
+    "output_tokens": 166,
+    "latency_s": 0.81,
+    "rate_limit_wait_s": 0.0,
+    "route": "llm",
+    "api_latency_s": 0.809,
+    "wall_clock_s": 0.81
+  },
+  {
+    "question": "Do you have an offline store in Bangalore where I can buy your coffee?",
+    "answer": "I’m not sure if we have an offline store in Bangalore. Let me connect you with our support team so they can check that for you.",
+    "input_tokens": 1832,
+    "output_tokens": 63,
+    "latency_s": 0.54,
+    "rate_limit_wait_s": 0.0,
+    "route": "llm",
+    "api_latency_s": 0.535,
+    "wall_clock_s": 0.535
+  },
+  {
+    "question": "How much caffeine is in one bottle of your cold brew?",
+    "answer": "One 200 ml bottle of Daily Brew cold‑brew contains roughly **150 mg of caffeine**.",
+    "input_tokens": 1829,
+    "output_tokens": 45,
+    "latency_s": 48.62,
+    "rate_limit_wait_s": 47.924,
+    "route": "llm",
+    "api_latency_s": 0.697,
+    "wall_clock_s": 48.621
+  },
+  {
+    "question": "Can I use the BREW15 code on my Subscribe & Save order?",
+    "answer": "No—you can’t combine the BREW15 coupon with the Subscribe & Save discount. Each order can only use one of those offers.",
+    "input_tokens": 1832,
+    "output_tokens": 60,
+    "latency_s": 0.71,
+    "rate_limit_wait_s": 0.0,
+    "route": "llm",
+    "api_latency_s": 0.705,
+    "wall_clock_s": 0.706
+  },
+  {
+    "question": "What grind should I use for a French press?",
+    "answer": "For a French press, use a **coarse grind** of the coffee beans. This helps prevent the grounds from slipping through the press filter and gives you a smooth, rich cup.",
+    "input_tokens": 1827,
+    "output_tokens": 54,
+    "latency_s": 1.1,
+    "rate_limit_wait_s": 0.0,
+    "route": "llm",
+    "api_latency_s": 1.099,
+    "wall_clock_s": 1.099
+  },
+  {
+    "question": "Can I put the cold brew bottle in the freezer?",
+    "answer": "No, you shouldn’t freeze an opened Daily Brew cold‑brew bottle. Freezing can cause the glass to crack. If you need cold coffee later, you can pour some into an ice‑cube tray and freeze the cubes (use them within two weeks).",
+    "input_tokens": 1828,
+    "output_tokens": 69,
+    "latency_s": 0.5,
+    "rate_limit_wait_s": 0.0,
+    "route": "llm",
+    "api_latency_s": 0.499,
+    "wall_clock_s": 0.499
+  },
+  {
+    "question": "My cold brew bottle arrived broken and leaking. What should I do?",
+    "answer": "I’m sorry to hear that your bottle arrived broken and leaking. Please report the issue to our support team within 48 hours of delivery and include a photo of the damage. We’ll arrange a free replacement or a refund to your original payment method within 5–7 business days.",
+    "input_tokens": 1831,
+    "output_tokens": 75,
+    "latency_s": 0.62,
+    "rate_limit_wait_s": 0.0,
+    "route": "llm",
+    "api_latency_s": 0.62,
+    "wall_clock_s": 0.62
+  }
+]

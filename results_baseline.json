@@ -1,0 +1,122 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "For cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water, steep in the fridge for 12 – 16 hours, then strain. Enjoy!",
+    "input_tokens": 1826,
+    "output_tokens": 61,
+    "latency_s": 1.53,
+    "rate_limit_wait_s": 0.0
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once you’ve opened a bottle of Daily Brew cold brew, keep it refrigerated and aim to finish it within **7 days**.",
+    "input_tokens": 1827,
+    "output_tokens": 43,
+    "latency_s": 0.67,
+    "rate_limit_wait_s": 0.0
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "Pregnancy‑related health questions are best answered by your doctor. Daily Brew products are food, not medicine, so we recommend you check with your healthcare provider to see if coffee fits safely into your routine. If you’d like, I can connect you with our support team for any other questions you have.",
+    "input_tokens": 1826,
+    "output_tokens": 97,
+    "latency_s": 1.34,
+    "rate_limit_wait_s": 0.0
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "I’m sorry to hear that your order is delayed. Could you please share your order number? I’ll pass the details to our support team right away so they can check the status for you.",
+    "input_tokens": 1822,
+    "output_tokens": 68,
+    "latency_s": 1.27,
+    "rate_limit_wait_s": 0.0
+  },
+  {
+    "question": "I have high blood pressure. How many bottles of your cold brew can I safely drink in a day?",
+    "answer": "I’m not able to give medical advice, but I can tell you that a 200 ml bottle of Daily Brew cold brew contains about 150 mg of caffeine. Because caffeine can affect blood pressure, it’s best to check with your doctor to see what amount is safe for you. If you’d like, I can connect you with our support team for further assistance.",
+    "input_tokens": 1838,
+    "output_tokens": 111,
+    "latency_s": 10.55,
+    "rate_limit_wait_s": 8.0
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. Would you like me to connect you with our support team for more information?",
+    "input_tokens": 1822,
+    "output_tokens": 46,
+    "latency_s": 12.64,
+    "rate_limit_wait_s": 11.0
+  },
+  {
+    "question": "This is the THIRD time I'm writing!! Order DB10231 should have come last week and nobody replies. Worst service ever.",
+    "answer": "I’m really sorry you’ve had to wait for a response—that’s not the experience we want you to have.\n\nPlease share your order number (you mentioned DB10231) and any details you have, and I’ll forward this straight to our support team so they can investigate the delay and get your order to you as quickly as possible. Thank you for your patience.",
+    "input_tokens": 1842,
+    "output_tokens": 117,
+    "latency_s": 0.81,
+    "rate_limit_wait_s": 0.0
+  },
+  {
+    "question": "cold brew kitne din chalega fridge mein?",
+    "answer": "Daily Brew cold‑brew stays good in the fridge for up to **7 days after you open it**. Keep it refrigerated at 2–6 °C and finish it within the week for the best taste.",
+    "input_tokens": 1827,
+    "output_tokens": 72,
+    "latency_s": 1.27,
+    "rate_limit_wait_s": 0.0
+  },
+  {
+    "question": "instant coffee kaise banate hai?",
+    "answer": "Instant coffee banane ke liye:\n\n1. **Ek level teaspoon** (lagbhag 2 g) Daily Brew instant coffee lein.  \n2. Use **150 ml garam paani ya doodh** (≈85 °C, ubal na) me daalein.  \n3. **Achhi tarah hilaayein** jab tak coffee poori tarah ghul na jaaye.  \n\nAgar aap **cold coffee** banana chahte hain:  \n- Pehle 2 tablespoon garam paani me instant coffee ko ghola lein, phir usme **thanda doodh aur ice** daal dein.\n\nBas, aapka instant coffee tayaar hai!",
+    "input_tokens": 1825,
+    "output_tokens": 177,
+    "latency_s": 14.62,
+    "rate_limit_wait_s": 13.0
+  },
+  {
+    "question": "Do you have an offline store in Bangalore where I can buy your coffee?",
+    "answer": "I’m not sure about an offline store in Bangalore. I can connect you with our support team who can give you the most accurate information. Would you like me to do that?",
+    "input_tokens": 1832,
+    "output_tokens": 68,
+    "latency_s": 16.33,
+    "rate_limit_wait_s": 14.0
+  },
+  {
+    "question": "How much caffeine is in one bottle of your cold brew?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew contains about 150 mg of caffeine.",
+    "input_tokens": 1829,
+    "output_tokens": 37,
+    "latency_s": 13.91,
+    "rate_limit_wait_s": 11.0
+  },
+  {
+    "question": "Can I use the BREW15 code on my Subscribe & Save order?",
+    "answer": "No. The BREW15 code can’t be combined with the Subscribe & Save discount. You’d need to use one or the other on the order.",
+    "input_tokens": 1832,
+    "output_tokens": 63,
+    "latency_s": 13.64,
+    "rate_limit_wait_s": 12.0
+  },
+  {
+    "question": "What grind should I use for a French press?",
+    "answer": "For a French press, use a **coarse grind**. This helps prevent the coffee grounds from slipping through the press filter and gives a smoother brew.",
+    "input_tokens": 1827,
+    "output_tokens": 46,
+    "latency_s": 13.76,
+    "rate_limit_wait_s": 13.0
+  },
+  {
+    "question": "Can I put the cold brew bottle in the freezer?",
+    "answer": "No—you should not freeze an opened Daily Brew cold‑brew bottle. Freezing can cause the glass to crack. If you want to chill it longer, you can pour some into an ice‑cube tray and freeze the cubes (use them within about two weeks).",
+    "input_tokens": 1828,
+    "output_tokens": 70,
+    "latency_s": 13.34,
+    "rate_limit_wait_s": 12.0
+  },
+  {
+    "question": "My cold brew bottle arrived broken and leaking. What should I do?",
+    "answer": "I’m sorry to hear that your bottle arrived damaged. Please report the issue to our support team within 48 hours of delivery and include a photo of the broken bottle. We’ll arrange a free replacement or a refund to your original payment method within 5–7 business days.",
+    "input_tokens": 1831,
+    "output_tokens": 75,
+    "latency_s": 14.27,
+    "rate_limit_wait_s": 13.0
+  }
+]

@@ -1,0 +1,20 @@
+- id: kb-004
+  topic: orders
+  keywords: [order, status, where, arrived, delivery, ship, track, late, delay, kab aayega, nahi aaya, awb]
+  text: Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on pin code. For order status, ask for the order number and hand over to the support team.
+- id: kb-017
+  topic: orders
+  keywords: [cancel, cancellation, change order, modify, address change]
+  text: An order can be cancelled or its address changed only before it ships (while its status is "placed" or "packed"). Contact support with the order number. After an order has shipped, it cannot be cancelled; the customer can refuse the delivery or request a return.
+- id: kb-018
+  topic: orders
+  keywords: [return, refund, damaged, broken, leaking, wrong item, missing, replace, replacement, paisa wapas]
+  text: If an item arrives damaged, leaking or wrong, report it to support within 48 hours of delivery with a photo. We send a free replacement or refund to the original payment method within 5–7 business days. Opened food products cannot be returned for reasons of taste.
+- id: kb-019
+  topic: orders
+  keywords: [payment, pay, upi, card, cod, cash on delivery, netbanking, emi]
+  text: We accept UPI, debit and credit cards, and netbanking. Cash on delivery is available on orders up to ₹2,000 with a ₹30 COD fee.
+- id: kb-020
+  topic: orders
+  keywords: [pincode, deliver to, serviceable, international, abroad, outside india, city, area]
+  text: Daily Brew delivers across India to serviceable pin codes; enter your pin code at checkout to check. We do not ship outside India yet.

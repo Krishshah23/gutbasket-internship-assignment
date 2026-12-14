@@ -1,0 +1,2 @@
+# Results files must be stored byte-for-byte so their checksums never change.
+results_*.json -text

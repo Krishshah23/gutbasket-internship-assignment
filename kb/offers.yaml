@@ -1,0 +1,8 @@
+- id: kb-015
+  topic: offers
+  keywords: [offer, discount, coupon, code, BREW15, promo, first order, deal, sale]
+  text: Use code BREW15 for a flat 15% off on your first order above ₹499. Only one coupon can be used per order, and coupons cannot be combined with the Subscribe & Save discount.
+- id: kb-016
+  topic: offers
+  keywords: [shipping charge, delivery charge, free delivery, free shipping, fee, minimum order]
+  text: Shipping is free on orders above ₹499. Orders of ₹499 or less have a ₹49 delivery fee.

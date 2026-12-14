@@ -1,0 +1,16 @@
+- id: kb-002
+  topic: brewing
+  keywords: [cold brew, make, home, recipe, ratio, steep, kaise banaye, banana, ghar]
+  text: For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.
+- id: kb-008
+  topic: brewing
+  keywords: [grind, ground, whole bean, coarse, fine, french press, pour over, espresso, moka pot, filter]
+  text: Our Arabica beans are sold whole or ground; choose at checkout. Use a coarse grind for cold brew and French press, medium for pour-over and filter, and fine for espresso and moka pot. Whole beans stay fresh longer; grind just before brewing if you can.
+- id: kb-009
+  topic: brewing
+  keywords: [instant, make, hot, cold coffee, milk, spoon, how much, kaise, cup]
+  text: For a cup of Daily Brew instant coffee, stir 1 level teaspoon (about 2 g) into 150 ml of hot water or milk at about 85°C, not boiling. For cold coffee, dissolve it in 2 tablespoons of warm water first, then add cold milk and ice.
+- id: kb-010
+  topic: brewing
+  keywords: [serve, ready to drink, dilute, concentrate, ice, milk, heat, warm, garam, sugar]
+  text: Daily Brew bottled cold brew is ready to drink, not a concentrate, so you don't need to dilute it. Serve chilled over ice, or add milk and sugar to taste. You can warm it gently, but do not boil it.
